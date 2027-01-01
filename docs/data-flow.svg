@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="300" viewBox="0 0 940 300">
+  <style>text{font-family:system-ui,sans-serif;fill:#eaf4e8} .sub{font-size:14px;fill:#aebdb6}.title{font-size:20px;font-weight:bold}.num{font-family:monospace;fill:#aef46b;font-size:30px;font-weight:bold}.box{fill:#17231c;stroke:#415747}.line{stroke:#ffc45f;stroke-width:2;fill:none}</style>
+  <rect width="940" height="300" fill="#101815"/><text x="34" y="44" class="title">DATA FLOW // BROWSER ONLY</text><path d="M34 63h872" class="line"/>
+  <g transform="translate(34 99)"><rect width="220" height="143" class="box"/><text x="18" y="29" class="title">DATE + BLOOD</text><text x="18" y="65" class="num">YYYY / MM / DD</text><text x="18" y="90" class="sub">A / B / O / AB / unknown</text><text x="18" y="116" class="sub">No storage / no submission</text></g>
+  <path d="M255 170h47l-10-8m10 8-10 8" class="line"/>
+  <g transform="translate(303 99)"><rect width="244" height="143" class="box"/><text x="18" y="29" class="title">INDEX</text><text x="18" y="64" class="num">12 × 12 × 4</text><text x="18" y="90" class="sub">Signs • animals • blood types</text><text x="18" y="116" class="sub">Fixed calendar boundaries</text></g>
+  <path d="M548 170h47l-10-8m10 8-10 8" class="line"/>
+  <g transform="translate(596 99)"><rect width="310" height="143" class="box"/><text x="18" y="29" class="title">LOOKUP</text><text x="18" y="64" class="num">1 / 576</text><text x="18" y="90" class="sub">Local verified ranking matrix</text><text x="18" y="116" class="sub">No generated predictions</text></g>
+  <text x="34" y="275" class="sub">The UI runs locally in the visitor’s browser. An external website is opened only when the user selects a link or shares a result.</text>
+</svg>

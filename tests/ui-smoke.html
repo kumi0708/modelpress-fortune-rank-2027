@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>UI smoke tests</title><style>body{font-family:system-ui;background:#101815;color:#fff;margin:0;padding:16px}iframe{border:1px solid #ccc;display:block;height:1030px;max-width:none}.row{display:flex;gap:10px;align-items:flex-start}pre{white-space:pre-wrap}</style><h1>Browser smoke checks</h1><pre id="report">Running…</pre><iframe width="1360" src="../"></iframe><div class="row"><iframe width="390" src="../"></iframe><iframe width="320" src="../"></iframe></div><script type="module">
+const report=document.querySelector('#report'),lines=[]; let total=0,fail=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const check=(name,condition)=>{total++;if(!condition)fail++;lines.push((condition?'PASS':'FAIL')+' '+name);report.textContent=lines.join('\n')+'\n'+(total-fail)+'/'+total+' passed';}
+for(const frame of document.querySelectorAll('iframe')){
+ try{
+ for(let i=0;i<100;i++){if(frame.contentDocument?.getElementById('submit')?.disabled===false)break;await wait(100)}
+ const d=frame.contentDocument,w=frame.contentWindow,p=frame.width,el=id=>d.getElementById(id);
+ const select=(id,value)=>{el(id).value=value;el(id).dispatchEvent(new w.Event(id==='year'?'input':'change',{bubbles:true}));};
+ const enter=(y,m,day,b)=>{select('year',y);select('month',m);select('day',day);const radio=d.querySelector('input[value="'+b+'"]');radio.checked=true;radio.dispatchEvent(new w.Event('input',{bubbles:true}));el('fortuneForm').requestSubmit();};
+ check(p+' loads',el('submit').disabled===false);
+ check(p+' no horizontal overflow',d.documentElement.scrollWidth<=d.documentElement.clientWidth);
+ el('example').click();check(p+' example rank 1',el('result').querySelector('.result-rank')?.textContent==='1位');
+ check(p+' result no horizontal overflow',d.documentElement.scrollWidth<=d.documentElement.clientWidth);
+ enter('2022','11','12','AB');check(p+' rank 576',el('result').querySelector('.result-rank')?.textContent==='576位');
+ enter('2001','8','10','?');check(p+' blood unknown four ranks',el('result').querySelectorAll('.rank-tile').length===4);
+ select('year','2023');select('month','2');check(p+' leap validation day count',el('day').options.length===29);
+ select('day','');el('fortuneForm').requestSubmit();check(p+' missing day rejected',el('error').textContent.length>0);
+ select('year','2024');check(p+' leap day available',el('day').options.length===30);
+ el('example').click();check(p+' share enabled',!el('shareActions').hidden);
+ }catch(e){check(frame.width+' exception '+e.message,false)}
+}
+</script>
